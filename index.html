@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorry 🌸</title>
+<style>
+  :root{
+    --pink:#f06292; --deep:#c2185b; --blush:#fde4ec; --cream:#fff8f4; --ink:#5a2a3c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    color:var(--ink);
+    background: radial-gradient(circle at 20% 10%, #ffe6ef 0%, transparent 45%),
+                radial-gradient(circle at 85% 90%, #ffeef3 0%, transparent 45%),
+                linear-gradient(160deg,#fff5f8,#fdeef4 60%,#fff9f5);
+    min-height:100vh; overflow-x:hidden;
+  }
+  .screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+  .hidden{display:none !important}
+
+  .card{
+    width:min(520px,100%); background:rgba(255,255,255,.82); backdrop-filter: blur(6px);
+    border-radius:28px; padding:34px 28px 30px; text-align:center;
+    box-shadow:0 20px 60px rgba(194,24,91,.15), 0 2px 0 #fff inset;
+    animation: pop .7s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  .rule{
+    display:inline-block; background:var(--deep); color:#fff; font-weight:700;
+    padding:10px 16px; border-radius:14px; font-size:15px; line-height:1.4;
+    box-shadow:0 6px 18px rgba(194,24,91,.3);
+  }
+  .sad{font-size:64px;margin:22px 0 4px;animation:bob 2.4s ease-in-out infinite}
+  h1{font-family: Georgia, "Times New Roman", serif;font-size:clamp(30px,7vw,42px);margin:6px 0 10px;color:var(--deep)}
+  .msg{font-size:17px;line-height:1.65;margin:0 auto 24px;max-width:420px}
+  .buttons{position:relative;display:flex;gap:14px;justify-content:center;align-items:center;min-height:64px;flex-wrap:wrap}
+  button{
+    font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:999px;
+    padding:14px 26px;font-size:17px;transition:transform .25s, box-shadow .25s, background .25s;
+  }
+  #yes{background:linear-gradient(135deg,#f06292,#c2185b);color:#fff;box-shadow:0 10px 24px rgba(194,24,91,.35)}
+  #yes:hover{transform:translateY(-2px) scale(1.03)}
+  #no{background:#fff;color:var(--deep);border:2px solid #f8bbd0}
+  .tease{min-height:24px;margin-top:16px;font-size:15px;color:#ad1457;font-weight:600}
+
+  /* bouquet screen */
+  #bouquetScreen{flex-direction:column;text-align:center}
+  #bouquetScreen h2{font-family:Georgia,serif;color:var(--deep);font-size:clamp(28px,6.5vw,44px);margin:0 0 4px;animation:pop .8s .1s both}
+  .sub{margin:0 0 6px;font-size:17px;animation:fade 1s .3s both}
+  svg#bouquet{width:min(460px,96vw);height:auto;overflow:visible;filter:drop-shadow(0 18px 24px rgba(194,24,91,.18))}
+  .flower{transform-box:fill-box;transform-origin:center;animation:bloom .9s cubic-bezier(.2,1.5,.4,1) both}
+  .stem{stroke-dasharray:420;stroke-dashoffset:420;animation:grow 1.1s ease-out forwards}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 14px}
+  .chip{background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(194,24,91,.12);animation:fade .8s both}
+  .note{
+    width:min(480px,100%);background:#fff;border-radius:22px;padding:20px 22px;
+    font-size:17px;line-height:1.65;box-shadow:0 10px 30px rgba(194,24,91,.12);animation:fade 1s 1.8s both
+  }
+  .note b{color:var(--deep)}
+
+  .petal{position:fixed;top:-30px;pointer-events:none;z-index:0;opacity:.85;animation:fall linear forwards}
+  main{position:relative;z-index:1}
+
+  @keyframes pop{from{opacity:0;transform:scale(.85) translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes bloom{from{opacity:0;transform:scale(0) rotate(-25deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+  @keyframes grow{to{stroke-dashoffset:0}}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<main>
+  <section id="gate" class="screen">
+    <div class="card">
+      <div class="rule">⚠️ Agar Saad ko maaf nahi kiya,<br>toh aage proceed nahi kar sakti 🙂</div>
+      <div class="sad">🥺</div>
+      <h1>I'm Sorry</h1>
+      <p class="msg">
+        Tumne date pe sirf flowers maange the, aur main woh bhi nahi la paya.
+        Mujhe pata hai tumhe bura laga, aur galti poori meri hai.
+        Ek chance do. Saad ko maaf kar do, phir aage dekho 💗
+      </p>
+      <div class="buttons">
+        <button id="yes">Maaf kiya 💖</button>
+        <button id="no">Nahi 😤</button>
+      </div>
+      <div class="tease" id="tease"></div>
+    </div>
+  </section>
+
+  <section id="bouquetScreen" class="screen hidden">
+    <h2>Ye sirf tumhare liye 💐</h2>
+    <p class="sub">Thank you for forgiving me, meri jaan.</p>
+    <svg id="bouquet" viewBox="0 0 420 520" aria-label="Bouquet of pink roses, white and pink lilies, and white tulips"></svg>
+    <div class="legend">
+      <span class="chip" style="animation-delay:1.4s">🌹 Pink roses</span>
+      <span class="chip" style="animation-delay:1.55s">🤍 White lilies</span>
+      <span class="chip" style="animation-delay:1.7s">🌸 Pink lilies</span>
+      <span class="chip" style="animation-delay:1.85s">🌷 White tulips</span>
+    </div>
+    <div class="note">
+      Ye wale kabhi murjhaayenge nahi.<br>
+      Aur next date pe asli wale bhi <b>pakka</b> laaunga. Promise 🤞💗
+    </div>
+  </section>
+</main>
+
+<script>
+const teases = [
+  "Galat button 🙈",
+  "Pakka? Ek baar aur socho 🥹",
+  "Saad bahut sad hai abhi…",
+  "Ye button kaam nahi karta 😌",
+  "Maaf kar do na pleaseee 🥺",
+  "Ab toh green signal de do 💗",
+];
+let noCount = 0;
+const no = document.getElementById('no');
+const yes = document.getElementById('yes');
+const tease = document.getElementById('tease');
+
+function dodge(){
+  noCount++;
+  tease.textContent = teases[(noCount-1) % teases.length];
+  const scale = Math.min(1 + noCount * 0.14, 1.9);
+  yes.style.transform = 'scale(' + scale + ')';
+  const shrink = Math.max(1 - noCount * 0.12, 0.45);
+  const x = (Math.random() * 220 - 110);
+  const y = (Math.random() * 90 - 20);
+  no.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + shrink + ')';
+  if (noCount >= 7) no.style.display = 'none';
+}
+no.addEventListener('click', dodge);
+no.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) dodge(); });
+yes.addEventListener('click', showBouquet);
+
+/* ---------- flowers ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function rot(n, fn){ let s=''; for(let i=0;i<n;i++) s += fn(i*360/n, i); return s; }
+
+function rose(){
+  return '' +
+    rot(5, a => '<ellipse cx="0" cy="-17" rx="15" ry="20" fill="#f48fb1" stroke="#e57399" stroke-width="1" transform="rotate(' + a + ')"/>') +
+    rot(5, a => '<ellipse cx="0" cy="-10" rx="12" ry="14" fill="#f06292" stroke="#d81b60" stroke-width=".8" transform="rotate(' + (a+36) + ')"/>') +
+    '<circle r="12" fill="#ec407a"/>' +
+    '<path d="M0,0 m-3,0 a3,3 0 1,1 6,0 a6,6 0 1,1 -12,0 a9,9 0 1,1 17,1" fill="none" stroke="#ad1457" stroke-width="1.8" stroke-linecap="round"/>';
+}
+function lily(pink){
+  const petal = pink ? 'url(#pinkLily)' : 'url(#whiteLily)';
+  const edge = pink ? '#e2558a' : '#ead7dc';
+  const vein = pink ? '#c2185b' : '#f3b6c9';
+  let s = rot(6, (a,i) =>
+    '<g transform="rotate(' + (a + (i%2?0:30)) + ')">' +
+    '<path d="M0,0 C12,-14 11,-36 0,-54 C-11,-36 -12,-14 0,0Z" fill="' + petal + '" stroke="' + edge + '" stroke-width="1"/>' +
+    '<path d="M0,-4 L0,-44" stroke="' + vein + '" stroke-width="1.4" opacity=".7"/>' +
+    (pink ? '<circle cx="-3" cy="-16" r="1.3" fill="#ad1457"/><circle cx="3" cy="-22" r="1.2" fill="#ad1457"/><circle cx="-2" cy="-28" r="1" fill="#ad1457"/>' : '') +
+    '</g>');
+  s += '<circle r="5" fill="' + (pink ? '#f8bbd0' : '#e8f5d0') + '"/>';
+  s += rot(6, a => '<g transform="rotate(' + (a+15) + ')"><line x1="0" y1="0" x2="0" y2="-24" stroke="#9ccc65" stroke-width="1.3"/><ellipse cx="0" cy="-25" rx="2.2" ry="3.6" fill="#8d4a1f"/></g>');
+  return s;
+}
+function tulip(){
+  return '' +
+    '<path d="M-20,-4 C-24,-30 -15,-48 -7,-52 L0,-36 L7,-52 C15,-48 24,-30 20,-4 C14,10 -14,10 -20,-4Z" fill="url(#whiteTulip)" stroke="#d9dbe6" stroke-width="1.2"/>' +
+    '<path d="M-9,-2 C-12,-28 -3,-50 0,-55 C3,-50 12,-28 9,-2 C5,4 -5,4 -9,-2Z" fill="#ffffff" stroke="#e3e5ee" stroke-width="1"/>' +
+    '<path d="M-14,-6 C-15,-22 -11,-34 -7,-40" fill="none" stroke="#eef0f6" stroke-width="2"/>';
+}
+function leaf(x, y, angle, len){
+  return '<path d="M0,0 C' + len*0.3 + ',-' + len*0.25 + ' ' + len*0.75 + ',-' + len*0.2 + ' ' + len + ',0 C' + len*0.75 + ',' + len*0.2 + ' ' + len*0.3 + ',' + len*0.25 + ' 0,0Z" fill="#66bb6a" stroke="#43a047" stroke-width="1" transform="translate(' + x + ',' + y + ') rotate(' + angle + ')"/>';
+}
+
+// x, y, type, scale (listed back to front)
+const flowers = [
+  [210, 92,  'tulip', 1.0],
+  [ 92, 150, 'tulip', 0.95],
+  [328, 146, 'tulip', 0.95],
+  [150, 118, 'lilyW', 0.95],
+  [272, 112, 'lilyP', 0.95],
+  [ 88, 228, 'lilyP', 0.85],
+  [334, 226, 'lilyW', 0.9],
+  [140, 196, 'rose', 1.0],
+  [282, 196, 'rose', 1.0],
+  [210, 176, 'rose', 1.2],
+  [175, 252, 'tulip', 0.85],
+  [248, 254, 'rose', 0.95],
+  [118, 276, 'rose', 0.85],
+  [306, 278, 'tulip', 0.85],
+];
+
+function buildBouquet(){
+  const svg = document.getElementById('bouquet');
+  let s = '<defs>' +
+    '<linearGradient id="pinkLily" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d81b60"/><stop offset=".55" stop-color="#f48fb1"/><stop offset="1" stop-color="#fff0f5"/></linearGradient>' +
+    '<linearGradient id="whiteLily" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#eaf5dc"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#fffafc"/></linearGradient>' +
+    '<linearGradient id="whiteTulip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eceef6"/></linearGradient>' +
+    '<linearGradient id="paper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8bbd0"/><stop offset=".5" stop-color="#fce4ec"/><stop offset="1" stop-color="#f48fb1"/></linearGradient>' +
+    '</defs>';
+
+  // back wrapping paper
+  s += '<path d="M60,250 L210,320 L360,250 L330,330 L90,330Z" fill="#fce4ec" stroke="#f8bbd0" stroke-width="2"/>';
+
+  // stems
+  flowers.forEach(([x,y], i) => {
+    s += '<path class="stem" style="animation-delay:' + (i*0.04) + 's" d="M210,430 Q' + ((x+210)/2) + ',' + (y+120) + ' ' + x + ',' + (y+20) + '" fill="none" stroke="#4caf50" stroke-width="3.2" stroke-linecap="round"/>';
+  });
+
+  // leaves
+  s += leaf(150, 300, -140, 62) + leaf(268, 300, -40, 62) + leaf(110, 250, -160, 50) +
+       leaf(310, 250, -20, 50) + leaf(196, 290, -105, 46) + leaf(226, 292, -75, 46);
+
+  // flowers
+  flowers.forEach(([x,y,type,sc], i) => {
+    const art = type === 'rose' ? rose() : type === 'tulip' ? tulip() : lily(type === 'lilyP');
+    const lift = type === 'tulip' ? 22 : 0;
+    s += '<g transform="translate(' + x + ',' + (y + lift) + ') scale(' + sc + ')"><g class="flower" style="animation-delay:' + (0.5 + i*0.09) + 's">' + art + '</g></g>';
+  });
+
+  // front wrap + ribbon
+  s += '<path d="M95,318 L210,505 L325,318 Q210,350 95,318Z" fill="url(#paper)" stroke="#ec7fa6" stroke-width="2"/>';
+  s += '<path d="M150,330 L210,505 M270,330 L210,505" stroke="#f3a5c0" stroke-width="1.5" opacity=".7"/>';
+  s += '<g transform="translate(210,400)">' +
+       '<path d="M0,0 C-30,-30 -60,-10 -46,12 C-36,26 -12,10 0,0Z" fill="#c2185b"/>' +
+       '<path d="M0,0 C30,-30 60,-10 46,12 C36,26 12,10 0,0Z" fill="#c2185b"/>' +
+       '<path d="M-4,4 L-22,56 L-10,48 L-2,60 Z M4,4 L22,56 L10,48 L2,60Z" fill="#ad1457"/>' +
+       '<circle r="9" fill="#e91e63" stroke="#ad1457" stroke-width="2"/></g>';
+  svg.innerHTML = s;
+}
+
+function petals(){
+  const colors = ['#f8bbd0','#f48fb1','#ffffff','#fce4ec','#f06292'];
+  for (let i=0;i<38;i++){
+    const p = document.createElement('div');
+    const size = 10 + Math.random()*12;
+    p.className = 'petal';
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.width = size + 'px';
+    p.style.height = size*0.75 + 'px';
+    p.style.background = colors[i % colors.length];
+    p.style.borderRadius = '60% 0 60% 0';
+    p.style.boxShadow = '0 0 1px rgba(194,24,91,.4)';
+    p.style.animationDuration = (5 + Math.random()*5) + 's';
+    p.style.animationDelay = (Math.random()*3) + 's';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 14000);
+  }
+}
+
+function showBouquet(){
+  document.getElementById('gate').classList.add('hidden');
+  document.getElementById('bouquetScreen').classList.remove('hidden');
+  buildBouquet();
+  petals();
+  window.scrollTo(0,0);
+}
+if (location.hash === '#preview') showBouquet();
+</script>
+</body>
+</html>
